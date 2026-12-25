@@ -8,26 +8,22 @@ class Solution:
     def rightSideView(self, root: TreeNode | None) -> list[int]:
         res = []
 
-        def invert(root):
+        def order(root,res,level):
             if root is None:
-                return 
-            
-            root.left,root.right = root.right,root.left
-            invert(root.left)
-            invert(root.right)
+                return
 
-        def right(root,level,res):
-            if root is None:
-                return 
+            if level >= len(res):
+                res.append([])
 
-            if len(res) == level:
-                res.append(root.val)
+            if len(res[level]) == 0:
+                res[level].append(root.val)
+            else:
+                res[level][0] = root.val
 
-            right(root.left,level + 1,res)
-            right(root.right,level + 1,res)
+            order(root.left,res,level + 1)
+            order(root.right,res,level + 1)
 
-    
-        invert(root)
-        right(root,0,res)
+        order(root,res,0)
         
-        return res
+        ans = [val for sub in res for val in sub]
+        return ans
